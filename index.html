@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн Тест - Перевір свої знання</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        .progress-bar {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .answer-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .answer-btn:hover {
+            transform: translateX(8px);
+        }
+        .answer-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .answer-btn:hover::before {
+            left: 100%;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 relative overflow-hidden">
+    <!-- Декоративні елементи -->
+    <div class="particle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="top: 20%; right: 15%; animation-delay: 0.5s;"></div>
+    <div class="particle" style="top: 60%; left: 80%; animation-delay: 1s;"></div>
+    <div class="particle" style="bottom: 20%; right: 25%; animation-delay: 1.5s;"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+        <!-- Стартовий екран -->
+        <div id="startScreen" class="glass-effect rounded-3xl shadow-2xl p-10 fade-in border border-white border-opacity-30">
+            <div class="text-center">
+                <div class="text-7xl mb-6" style="animation: bounce 2s ease-in-out infinite;">🧠</div>
+                <h1 class="text-5xl font-black mb-3 bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    Онлайн Тест
+                </h1>
+                <p class="text-gray-600 text-xl mb-8">Перевір свої знання в різних галузях!</p>
+                
+                <div class="rounded-2xl p-8 mb-8 border-2 border-purple-200" style="background: linear-gradient(135deg, rgba(224, 231, 255, 0.8) 0%, rgba(243, 232, 255, 0.8) 100%);">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center justify-center gap-2">
+                        <span class="text-3xl">✨</span>
+                        Що тебе чекає
+                        <span class="text-3xl">✨</span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                        <div class="flex items-start gap-3 bg-white bg-opacity-60 p-4 rounded-xl slide-in" style="animation-delay: 0.1s;">
+                            <span class="text-3xl">✅</span>
+                            <div>
+                                <p class="font-bold text-gray-800">10 питань</p>
+                                <p class="text-sm text-gray-600">Різноманітні теми</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white bg-opacity-60 p-4 rounded-xl slide-in" style="animation-delay: 0.2s;">
+                            <span class="text-3xl">⏱️</span>
+                            <div>
+                                <p class="font-bold text-gray-800">30 секунд</p>
+                                <p class="text-sm text-gray-600">На кожне питання</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white bg-opacity-60 p-4 rounded-xl slide-in" style="animation-delay: 0.3s;">
+                            <span class="text-3xl">📊</span>
+                            <div>
+                                <p class="font-bold text-gray-800">Статистика</p>
+                                <p class="text-sm text-gray-600">Детальні результати</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white bg-opacity-60 p-4 rounded-xl slide-in" style="animation-delay: 0.4s;">
+                            <span class="text-3xl">🏆</span>
+                            <div>
+                                <p class="font-bold text-gray-800">Оцінювання</p>
+                                <p class="text-sm text-gray-600">Система балів</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="startQuiz()" class="text-white px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl transform transition duration-300 hover:scale-110 hover:shadow-purple-500" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    Розпочати Тест 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Екран тесту -->
+        <div id="quizScreen" class="hidden">
+            <!-- Прогрес бар -->
+            <div class="glass-effect rounded-t-3xl shadow-2xl p-6 border border-white border-opacity-30 border-b-0">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-3xl">📝</span>
+                        <span class="text-lg font-bold text-gray-700">Питання <span id="currentQuestion" class="text-purple-600">1</span> <span class="text-gray-400">/</span> <span class="text-gray-500">10</span></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white bg-opacity-70 px-4 py-2 rounded-xl">
+                        <span class="text-2xl">⏱️</span>
+                        <span class="text-lg font-bold">
+                            <span id="timer" class="text-purple-600 text-2xl">30</span>
+                            <span class="text-gray-500 text-sm">сек</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 shadow-inner">
+                    <div id="progressBar" class="progress-bar h-4 rounded-full shadow-lg" style="width: 10%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                </div>
+            </div>
+
+            <!-- Питання -->
+            <div class="glass-effect rounded-b-3xl shadow-2xl p-8 fade-in border border-white border-opacity-30 border-t-0">
+                <div class="bg-white bg-opacity-60 rounded-2xl p-6 mb-6 border-2 border-purple-200">
+                    <h2 id="question" class="text-3xl font-bold text-gray-800 leading-relaxed"></h2>
+                </div>
+                
+                <div id="answers" class="space-y-4 mb-8"></div>
+                
+                <div class="flex justify-between items-center pt-4 border-t-2 border-gray-200">
+                    <button id="prevBtn" onclick="previousQuestion()" class="bg-white text-gray-700 px-8 py-3 rounded-xl font-bold hover:bg-gray-100 transition duration-300 transform hover:scale-105 shadow-lg border-2 border-gray-300">
+                        ← Назад
+                    </button>
+                    <button id="nextBtn" onclick="nextQuestion()" class="text-white px-8 py-3 rounded-xl font-bold transition duration-300 transform hover:scale-105 shadow-2xl opacity-50 cursor-not-allowed" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" disabled>
+                        Далі →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Екран результатів -->
+        <div id="resultScreen" class="hidden glass-effect rounded-3xl shadow-2xl p-10 fade-in border border-white border-opacity-30">
+            <div class="text-center">
+                <div id="resultEmoji" class="text-9xl mb-6" style="animation: bounce 2s ease-in-out infinite;">🎉</div>
+                <h2 class="text-5xl font-black mb-6 bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    Тест завершено!
+                </h2>
+                
+                <div class="rounded-2xl p-8 mb-8 border-2 border-purple-200 transform hover:scale-105 transition duration-300" style="background: linear-gradient(135deg, rgba(224, 231, 255, 0.9) 0%, rgba(243, 232, 255, 0.9) 100%);">
+                    <p class="text-7xl font-black mb-4 bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <span id="finalScore">0</span><span class="text-4xl">/10</span>
+                    </p>
+                    <p class="text-2xl text-gray-700 font-semibold" id="resultMessage"></p>
+                </div>
+                
+                <!-- Детальна статистика -->
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div class="bg-green-50 rounded-2xl p-6 border-2 border-green-300 transform hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="text-5xl mb-2">✓</div>
+                        <p class="text-4xl font-black text-green-600 mb-1" id="correctAnswers">0</p>
+                        <p class="text-sm font-semibold text-green-700">Правильно</p>
+                    </div>
+                    <div class="bg-red-50 rounded-2xl p-6 border-2 border-red-300 transform hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="text-5xl mb-2">✗</div>
+                        <p class="text-4xl font-black text-red-600 mb-1" id="wrongAnswers">0</p>
+                        <p class="text-sm font-semibold text-red-700">Неправильно</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-6 border-2 border-blue-300 transform hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="text-5xl mb-2">⏱️</div>
+                        <p class="text-4xl font-black text-blue-600 mb-1" id="totalTime">0</p>
+                        <p class="text-sm font-semibold text-blue-700">Секунд</p>
+                    </div>
+                </div>
+
+                <!-- Відповіді на питання -->
+                <div class="text-left mb-8 bg-white bg-opacity-50 rounded-2xl p-6 overflow-y-auto border-2 border-purple-200" style="max-height: 28rem;">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <span class="text-3xl">📋</span>
+                        Твої відповіді
+                    </h3>
+                    <div id="answerReview" class="space-y-4"></div>
+                </div>
+
+                <button onclick="restartQuiz()" class="text-white px-12 py-5 rounded-2xl font-bold text-xl shadow-2xl transform transition duration-300 hover:scale-110 hover:shadow-purple-500" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    Пройти ще раз 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Яка планета є найбільшою в Сонячній системі?",
+                answers: ["Сатурн", "Юпітер", "Нептун", "Уран"],
+                correct: 1
+            },
+            {
+                question: "У якому році відбулася Помаранчева революція в Україні?",
+                answers: ["2001", "2004", "2006", "2008"],
+                correct: 1
+            },
+            {
+                question: "Хто написав роман '1984'?",
+                answers: ["Олдос Хакслі", "Джордж Орвелл", "Рей Бредбері", "Філіп К. Дік"],
+                correct: 1
+            },
+            {
+                question: "Скільки кілометрів в одній милі?",
+                answers: ["1.2 км", "1.6 км", "2.0 км", "2.4 км"],
+                correct: 1
+            },
+            {
+                question: "Який хімічний елемент позначається символом 'Au'?",
+                answers: ["Срібло", "Золото", "Мідь", "Алюміній"],
+                correct: 1
+            },
+            {
+                question: "Хто створив операційну систему Linux?",
+                answers: ["Білл Гейтс", "Стів Джобс", "Лінус Торвальдс", "Марк Цукерберг"],
+                correct: 2
+            },
+            {
+                question: "Скільки струн у стандартної гітари?",
+                answers: ["4", "5", "6", "7"],
+                correct: 2
+            },
+            {
+                question: "Яка найдовша річка у світі?",
+                answers: ["Ніл", "Амазонка", "Янцзи", "Міссісіпі"],
+                correct: 0
+            },
+            {
+                question: "В якому році людина вперше висадилася на Місяці?",
+                answers: ["1965", "1967", "1969", "1971"],
+                correct: 2
+            },
+            {
+                question: "Скільки кісток у дорослої людини?",
+                answers: ["186", "206", "226", "246"],
+                correct: 1
+            }
+        ];
+
+        const answerEmojis = ["🅰️", "🅱️", "©️", "🅳️"];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let timer;
+        let timeLeft = 30;
+        let totalTimeTaken = 0;
+
+        function startQuiz() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question').textContent = q.question;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = '';
+            
+            q.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn w-full text-left p-5 rounded-xl border-3 bg-white hover:shadow-xl transition duration-300 flex items-center gap-4 font-semibold text-lg';
+                button.style.border = '3px solid #e5e7eb';
+                button.innerHTML = `
+                    <span class="text-3xl">${answerEmojis[index]}</span>
+                    <span class="flex-1">${answer}</span>
+                `;
+                button.onclick = () => selectAnswer(index, button);
+                answersDiv.appendChild(button);
+            });
+
+            updateProgressBar();
+            updateNavigationButtons();
+            resetTimer();
+        }
+
+        function selectAnswer(index, button) {
+            document.querySelectorAll('#answers button').forEach(btn => {
+                btn.style.border = '3px solid #e5e7eb';
+                btn.style.background = 'white';
+            });
+            
+            button.style.border = '3px solid #764ba2';
+            button.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)';
+            
+            userAnswers[currentQuestionIndex] = index;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === undefined) return;
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+                
+                if (userAnswers[currentQuestionIndex] !== undefined) {
+                    const buttons = document.querySelectorAll('#answers button');
+                    const selectedButton = buttons[userAnswers[currentQuestionIndex]];
+                    selectedButton.style.border = '3px solid #764ba2';
+                    selectedButton.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%)';
+                    
+                    const nextBtn = document.getElementById('nextBtn');
+                    nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    nextBtn.disabled = false;
+                }
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            if (currentQuestionIndex === 0) {
+                prevBtn.classList.add('invisible');
+            } else {
+                prevBtn.classList.remove('invisible');
+            }
+
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.textContent = 'Завершити ✓';
+            } else {
+                nextBtn.textContent = 'Далі →';
+            }
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                totalTimeTaken++;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                const timerEl = document.getElementById('timer');
+                if (timeLeft <= 10) {
+                    timerEl.classList.add('text-red-600');
+                    if (timeLeft <= 5) {
+                        timerEl.style.animation = 'pulse 0.5s ease-in-out infinite';
+                    }
+                }
+                
+                if (timeLeft <= 0) {
+                    if (currentQuestionIndex < questions.length - 1) {
+                        currentQuestionIndex++;
+                        loadQuestion();
+                    } else {
+                        finishQuiz();
+                    }
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 30;
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = timeLeft;
+            timerEl.classList.remove('text-red-600');
+            timerEl.style.animation = '';
+            startTimer();
+        }
+
+        function finishQuiz() {
+            clearInterval(timer);
+            
+            score = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    score++;
+                }
+            });
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctAnswers').textContent = score;
+            document.getElementById('wrongAnswers').textContent = 10 - score;
+            document.getElementById('totalTime').textContent = totalTimeTaken;
+
+            let message, emoji;
+            if (score === 10) {
+                message = "Ідеально! Ти справжній знавець! 🌟";
+                emoji = "🏆";
+            } else if (score >= 8) {
+                message = "Чудовий результат! Продовжуй у тому ж дусі!";
+                emoji = "🎉";
+            } else if (score >= 6) {
+                message = "Добре! Є куди рости!";
+                emoji = "👍";
+            } else if (score >= 4) {
+                message = "Непогано, але можна краще!";
+                emoji = "😊";
+            } else {
+                message = "Не засмучуйся, спробуй ще раз!";
+                emoji = "💪";
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultEmoji').textContent = emoji;
+
+            const reviewDiv = document.getElementById('answerReview');
+            reviewDiv.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const isCorrect = userAnswers[index] === q.correct;
+                const div = document.createElement('div');
+                div.className = `p-5 rounded-xl border-2 ${isCorrect ? 'bg-green-50 border-green-400' : 'bg-red-50 border-red-400'} transform hover:scale-102 transition duration-300`;
+                div.innerHTML = `
+                    <div class="flex items-start gap-3 mb-3">
+                        <span class="text-3xl">${isCorrect ? '✓' : '✗'}</span>
+                        <div class="flex-1">
+                            <p class="font-bold text-gray-800 text-lg mb-2">${index + 1}. ${q.question}</p>
+                            <div class="space-y-1">
+                                <p class="text-sm text-gray-700">
+                                    <span class="font-semibold">Твоя відповідь:</span> 
+                                    <span class="${isCorrect ? 'text-green-700 font-bold' : 'text-red-700 font-bold'}">${userAnswers[index] !== undefined ? q.answers[userAnswers[index]] : 'Не відповіли'}</span>
+                                </p>
+                                ${!isCorrect ? `<p class="text-sm text-gray-700"><span class="font-semibold">Правильна відповідь:</span> <span class="text-green-700 font-bold">${q.answers[q.correct]}</span></p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                reviewDiv.appendChild(div);
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            timeLeft = 30;
+            totalTimeTaken = 0;
+            
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
